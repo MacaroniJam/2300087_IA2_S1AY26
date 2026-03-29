@@ -8,90 +8,15 @@
     <link rel="stylesheet" href="../Styles/CheckoutStyle.css" type="text/css">
     <link rel="stylesheet" href="../Styles/NavBarStyle.css" type="text/css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <script src="script.js" defer></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const cartContainer = document.getElementById("cartContainer");
-
-            cart.forEach(gameId => {
-                const game = games.find(g => g.id === gameId);
-
-                if (!game) return;
-
-                const cartItem = document.createElement("div");
-                cartItem.classList.add("cart-item");
-
-                cartItem.innerHTML = `
-            <img src="${game.fullImage}" alt="${game.title}">
-            <div class="cart-info">
-                <h3>${game.title}</h3>
-                <h3>${game.price}</h3>
-            </div>
-            `;
-
-
-                cartContainer.appendChild(cartItem);
-            });
-
-            // Update total price
-            function updateTotal() {
-                let total = 0;
-
-                cart.forEach(gameId => {
-                    const game = games.find(g => g.id === gameId);
-                    if (!game) return;
-
-                    total += parseFloat(game.price.replace("$", ""));
-                });
-
-                document.getElementById("totalPrice").textContent = `$${total.toFixed(2)}`;
-            }
-
-            updateTotal();
-
-
-            const placeOrderButton = document.getElementById("placeOrder");
-            placeOrderButton.addEventListener("click", () => {
-                if (cart.length === 0) {
-                    alert("Your cart is empty!");
-                    return;
-                }
-
-                const paymentMethod =
-                    document.getElementById("paymentMethodDesktop")?.value ||
-                    document.getElementById("paymentMethodMobile")?.value;
-                if (!paymentMethod) {
-                    alert("Please select a payment method.");
-                    return;
-                }
-
-                if(confirm("Are you sure you want to place the order?")) {
-                    // Simulate order placement
-                    alert("Order placed successfully!");
-
-                    // Clear cart and update storage
-                    cart = [];
-                    saveCart();
-                    updateTotal();
-                    const paymentMethodDesktop = document.getElementById("paymentMethodDesktop");
-                    const paymentMethodMobile = document.getElementById("paymentMethodMobile");
-                    paymentMethodDesktop.selectedIndex = 0; // Reset payment method selection
-                    paymentMethodMobile.selectedIndex = 0; // Reset payment method selection
-
-                    cartContainer.innerHTML = "";
-                }
-
-            });
-
-        });
-    </script>
+    <script src="mainScript.js" defer></script>
+    <script src="checkoutScript.js" defer></script>
 
 </head>
 
 <body>
     <header>
         <div>
-            <img src="../Assets/Images/raindrop.png" alt="D.E.W Store Logo">
+            <img src="../Assets/Images/DEWLogo.png" alt="D.E.W Store Logo">
             <h1>D.E.W Store</h1>
 
         </div>
@@ -121,7 +46,7 @@
             <section class="cart">
                 <div class="cart-items">
 
-                    <!-- Container for cart items -->
+                    <!-- Div for cart items to be populated by JavaScript -->
                     <div id="cartContainer"></div>
 
 
@@ -130,6 +55,7 @@
                 </div>
 
                 <div class="order-summary">
+                    <!-- To move div position in mobile view by turning off the display of the pc only elements and turning on the mobile-only elements -->
                     <section class="purchase mobile-only">
                         <h1>Payment Information</h1>
                         <select id="paymentMethodMobile">

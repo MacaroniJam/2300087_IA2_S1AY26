@@ -1,4 +1,5 @@
-header{
+/* Container for logo, store name and links */
+header{ 
     display: flex;
     align-items: center;
     height: 55px;            
@@ -34,6 +35,7 @@ header h3{
     font-size: clamp(12px, 1.5vw, 18px);
 }
 
+/* Navigation links */
 #nav-links {
     display: flex;
 
@@ -56,11 +58,15 @@ header h3{
     text-decoration: none;
 }
 
+/* Username display */
 .usernameDisplay {
+    
+    /* make it appear on the right side */
     margin-left: auto; 
 
 }
 
+/* Logo image */
 header img{
     height: clamp(24px, 2vw, 35px);        
     width: auto;        

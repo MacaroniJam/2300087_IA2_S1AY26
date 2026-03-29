@@ -8,75 +8,15 @@
     <link rel="stylesheet" href="../Styles/GameStyle.css" type="text/css">
     <link rel="stylesheet" href="../Styles/NavBarStyle.css" type="text/css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <script src="script.js" defer></script>
-    <script>
-
-        document.addEventListener("DOMContentLoaded", () => {
-            const params = new URLSearchParams(window.location.search);
-            const gameId = params.get("id");
-            const cartButton = document.getElementById("CartButton");
-
-            if (!gameId) return;
-
-            const selectedGame = games.find(g => g.id === gameId);
-            if (!selectedGame) return;
-
-            // Fill image
-            document.querySelector(".game-details img").src = selectedGame.fullImage;
-
-            // Fill description
-            document.getElementById("gameDescription").textContent = selectedGame.description;
-
-            // Fill title
-            document.getElementById("gameTitleDesktop").textContent = selectedGame.title;
-            document.getElementById("gameTitleMobile").textContent = selectedGame.title;
-
-            // Fill genres
-            const genreElementsDesktop = ["genre1Desktop", "genre2Desktop", "genre3Desktop"];
-            const genreElementsMobile = ["genre1Mobile", "genre2Mobile", "genre3Mobile"];
-            selectedGame.genres.forEach((genre, index) => {
-                if (genreElementsDesktop[index]) {
-                    document.getElementById(genreElementsDesktop[index]).textContent = genre;
-                }
-                if (genreElementsMobile[index]) {
-                    document.getElementById(genreElementsMobile[index]).textContent = genre;
-                }
-            });
-
-            // Fill price
-            document.getElementById("gamePrice").textContent = selectedGame.price;
-
-            if (isInCart(gameId)) {
-                cartButton.textContent = "Remove from Cart";
-            } else {
-                cartButton.textContent = "Add to Cart";
-            }
-
-            cartButton.addEventListener("click", () => {
-                if (!loggedIn) {
-                    window.location.href = "index.html";
-                    return;
-                }
-
-                if (isInCart(gameId)) {
-                    removeFromCart(gameId);
-                    cartButton.textContent = "Add to Cart";
-                } else {
-                    addToCart(gameId);
-                    cartButton.textContent = "Remove from Cart";
-                }
-            });
-        });
-
-
-    </script>
+    <script src="mainScript.js" defer></script>
+    <script src="gameScript.js" defer></script>
 
 </head>
 
 <body>
     <header>
         <div>
-            <img src="../Assets/Images/raindrop.png" alt="D.E.W Store Logo">
+            <img src="../Assets/Images/DEWLogo.png" alt="D.E.W Store Logo">
             <h1>D.E.W Store</h1>
 
         </div>
@@ -92,6 +32,7 @@
         <section class="game-details">
             <img src="../Assets/Images/COE33Promo.jpg" alt="Clair Obscur: Expedition 33 Cover Image">
 
+            <!-- To move div position in mobile view by turning off the display of the pc only elements and turning on the mobile-only elements -->
             <div class="mobile-only">
                 <h1><span id="gameTitleMobile">Game Title</span></h1>
                 <div class="genres">

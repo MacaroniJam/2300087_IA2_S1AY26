@@ -8,6 +8,7 @@
     src: url(../Assets/Fonts/NeueHaasDisplayRoman.ttf);
 }
 
+/* Page background */
 body{
     background-color: rgb(0, 9, 24); /* main page color */
     background-repeat: no-repeat;
@@ -15,6 +16,7 @@ body{
     padding: 0px;
 }
 
+/* Main content area */
 main{
     scroll-margin-top: 55px;
     margin-top: 55px;
@@ -52,11 +54,13 @@ main h2{
     margin-bottom: 20px;
 }
 
+/* Promotion banner */
 .Promotion {
     position: relative;
     height: clamp(300px, 60vh, 700px);
 
 }
+/* Game showcase section */
 .GameShowcase{
     position: relative;
 }
@@ -69,6 +73,7 @@ main h2{
 
 }
 
+/* Overlay on images */
 .OverlayContent {
     position: absolute;
     bottom: 30px;  
@@ -121,11 +126,12 @@ p{
 
 
 
+/* Image selector dots */
 .image-selector {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 0;
 }
 
 .image-selector input {
@@ -184,6 +190,7 @@ p{
 }
 
 
+/* Grid of game cards */
 .games-grid {
     display: flex;
     flex-direction: row;
@@ -196,6 +203,7 @@ p{
 
 }
 
+/* Individual game card */
 .game-card {
     display: flex;
     width: 250px;             
@@ -235,8 +243,8 @@ p{
 
 }
 
-.card-content {
-    
+/* Card text content */
+.card-content { 
     display: flex;
     flex-direction: column;
     padding: 10px 15px;
@@ -259,7 +267,8 @@ p{
     color: #ccc;
 }
 
-@media only screen and (max-width: 768px) {
+/* Responsive styles */
+@media only screen and (max-width: 768px) { 
     
 
     main h1{

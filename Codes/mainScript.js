@@ -1,13 +1,17 @@
+// saving username and login status in session storage for use across pages, will be cleared when browser is closed
 var username = sessionStorage.getItem("username") || "";
 var loggedIn = sessionStorage.getItem("loggedIn") === "true";
 let usernameDiv = null;
-const header = document.querySelector('header');
 
+// Header and nav elements for dynamic updates based on login status
+const header = document.querySelector('header');
 const navLinks = document.getElementById('nav-links');
 const usernameDisplay = document.getElementById('usernameDisplay');
 
+// Cart stored in local storage to persist after website is closed
 var cart = JSON.parse(localStorage.getItem("cart")) || [];
 
+// List of games shown in games page
 const games =[
     {
         id: "COE33",
@@ -63,6 +67,8 @@ const games =[
 
 ];
 
+
+// Promotional slides for homepage
 const slides = [
     {
         id: games[0].id,
@@ -85,7 +91,7 @@ const slides = [
 ]; 
 
 
-
+// Navbar update function based on login staus
 function updateNav() {
     if (loggedIn) {
         navLinks.innerHTML = `
@@ -146,6 +152,8 @@ function SetUsername(name) {
 // Call updateNav on page load
 document.addEventListener('DOMContentLoaded', updateNav);
 
+
+// Cart management functions
 function saveCart() {
     localStorage.setItem("cart", JSON.stringify(cart));
     updateCartCount();

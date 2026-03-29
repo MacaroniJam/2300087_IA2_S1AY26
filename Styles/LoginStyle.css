@@ -1,4 +1,4 @@
-@font-face {
+@font-face { 
     font-family: NeueHaasDisplayMedium;
     src: url(../Assets/Fonts/NeueHaasDisplayMedium.ttf);
 }
@@ -9,6 +9,7 @@
 }
 
 
+/* Login page background */
 body {
     background-image: radial-gradient(circle,
           
@@ -47,6 +48,7 @@ body {
 
 
 
+/* Login container */
 .Login {
     display: flex;
     flex-direction: row;
@@ -64,6 +66,7 @@ body {
 }
 
 
+/* Login form */
 #loginForm {
     flex: 2;
     display: flex;
@@ -88,18 +91,21 @@ input {
 
 }
 
+/* Input fields group */
 .inputFields {
     display: flex;
     flex-direction: column;
     gap: 30px;
 }
 
+/* Single input field */
 .field {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
+/* Button group */
 .buttons {
     display: flex;
     flex-direction: column;
@@ -108,6 +114,7 @@ input {
     padding-bottom: 30px;
 }
 
+/* Login title */
 .Login h1 {
     font-family: NeueHaasDisplayMedium;
     color: white;
@@ -134,6 +141,7 @@ button {
     box-sizing: border-box;
 }
 
+/* Side image container */
 .sideImage {
     flex: 1;
     display:flex;
@@ -143,8 +151,8 @@ button {
 
 }
 
-.sideImage img {
-    
+/* Side image */
+.sideImage img { 
     height: 450px;
     display: block;
 
@@ -155,18 +163,21 @@ button {
 
 }
 
+/* Password field with toggle */
 .password-container {
     position: relative;
     display: flex;
     align-items: center;
 }
 
+/* Password input field */
 .password-container input {
     width: 100%;
     padding-right: 40px;
     box-sizing: border-box;
 }
 
+/* Password visibility toggle icon */
 .password-container i {
     position: absolute;
     right: 10px;
@@ -175,6 +186,7 @@ button {
     color: gray;
 }
 
+/* Responsive styles */
 @media only screen and (max-width: 768px) {
     .Login {
         flex-direction: column;
